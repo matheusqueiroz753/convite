@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite do Matheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo, leve, brincalhão — um convite que se ganha jogando
+   IDEA: um cardápio de drinks com charadas; cada acerto enche o copo
+   PICTURE: um copo de drink em SVG que vai enchendo, com gelo, limão e canudo
+   COLOUR and TYPE: roxo Charada #642D91 sobre lilás claro, drink roxo com limão; Shrikhand no nome, DM Sans no texto
+   LAYOUT: uma coluna, copo no topo, charada embaixo, detalhes desbloqueados ao fim */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe6f6,#1c0f2b);--card:light-dark(#fbf8fd,#2a1840);
+--ink:light-dark(#1f1030,#f1e9f8);--soft:light-dark(#5b4670,#cdb8e0);
+--berry:light-dark(#642d91,#c39be6);--line:light-dark(#d9c6ea,#45295f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:20px}
+.top{text-align:center}
+.top p{margin:0;color:var(--soft);font-weight:500}
+h1{margin:4px 0 0;font:400 clamp(34px,9vw,48px)/1.05 Shrikhand,cursive;color:var(--berry);text-wrap:balance}
+.glass{position:relative;display:flex;justify-content:center}
+.glass svg{width:min(240px,62vw);height:auto;display:block}
+.badge{position:absolute;right:8%;top:12%;background:var(--berry);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;transform:rotate(8deg)}
+#liquid{transition:y .8s cubic-bezier(.3,1.4,.5,1),height .8s cubic-bezier(.3,1.4,.5,1)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.qn{margin:0;color:var(--soft);font-size:14px;font-weight:700}
+.q{margin:6px 0 16px;font-size:19px;font-weight:500;line-height:1.4;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-weight:700;font-size:17px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}
+.opt:hover{border-color:var(--berry)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.opt.no{border-color:#d43c3c;color:#d43c3c;animation:shake .35s}
+.opt.ok{background:var(--berry);border-color:var(--berry);color:#fff}
+.msg{min-height:24px;margin:12px 0 0;font-weight:500;color:var(--soft);text-align:center}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slot{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:12px 14px;transition:background .3s}
+.slot span{display:block;font-size:13px;color:var(--soft);font-weight:700}
+.slot b{display:block;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.on{border-style:solid;border-color:var(--berry)}
+.slot.on b{color:var(--berry)}
+.final{text-align:center}
+.final .name{margin:0;font:400 clamp(36px,10vw,52px)/1.05 Shrikhand,cursive;color:var(--berry)}
+.final .age{margin:6px 0 0;font-size:20px;font-weight:700}
+.final .mote{margin:10px auto 18px;font-size:18px;color:var(--soft);max-width:30ch}
+.when{display:grid;gap:4px;margin:0 0 20px;font-size:18px}
+.when b{font-size:22px}
+.btns{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--berry);color:var(--berry);background:transparent;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--berry);color:light-dark(#fff,#1c0f2b)}
+.opt.ok,.badge{color:light-dark(#fff,#1c0f2b)!important}
+.again{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer;margin-top:14px;min-height:44px}
+.hide{display:none}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){#liquid{transition:none}.opt.no{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <p>Matheus Queiroz te mandou uma charada</p>
+    <h1>Desvende o convite</h1>
+  </header>
+
+  <div class="glass" aria-live="polite">
+    <svg viewBox="0 0 200 260" role="img" aria-label="Copo de drink que enche a cada charada resolvida">
+      <defs>
+        <clipPath id="cup"><path d="M38 40 L162 40 L146 228 Q145 240 132 240 L68 240 Q55 240 54 228 Z"/></clipPath>
+        <linearGradient id="juice" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c79be8"/><stop offset="1" stop-color="#642d91"/>
+        </linearGradient>
+      </defs>
+      <rect x="128" y="2" width="9" height="150" rx="4" fill="#e0b03a" transform="rotate(14 132 80)"/>
+      <g clip-path="url(#cup)">
+        <rect x="0" y="0" width="200" height="260" fill="#ffffff" opacity=".35"/>
+        <rect id="liquid" x="0" y="240" width="200" height="0" fill="url(#juice)"/>
+        <g id="ice" opacity="0">
+          <rect x="70" y="150" width="30" height="30" rx="6" fill="#fff" opacity=".55" transform="rotate(-12 85 165)"/>
+          <rect x="104" y="170" width="28" height="28" rx="6" fill="#fff" opacity=".5" transform="rotate(10 118 184)"/>
+        </g>
+      </g>
+      <path d="M38 40 L162 40 L146 228 Q145 240 132 240 L68 240 Q55 240 54 228 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 58 L62 210" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <g id="lime" opacity="0">
+        <circle cx="158" cy="42" r="24" fill="#9bd34a"/><circle cx="158" cy="42" r="19" fill="#d9f2a6"/>
+        <path d="M158 23 V61 M139 42 H177 M145 29 L171 55 M171 29 L145 55" stroke="#9bd34a" stroke-width="2"/>
+      </g>
+    </svg>
+    <span class="badge" id="score">0 de 4</span>
+  </div>
+
+  <section class="card" id="game">
+    <p class="qn" id="qn">Charada 1 de 4</p>
+    <p class="q" id="q"></p>
+    <div class="opts" id="opts"></div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+
+  <section class="card final hide" id="final">
+    <p class="name">Matheus</p>
+    <p class="age">faz 26 anos e você está convidado!</p>
+    <p class="mote">Drinks artesanais e os amigos de sempre.</p>
+    <div class="when">
+      <b>Sábado, 09 de janeiro de 2027</b>
+      <span>às 18h30</span>
+      <span>Cervejaria Charada · Castelo</span>
+      <span>Av. Pres. Tancredo Neves, 3867 – Castelo, Belo Horizonte – MG</span>
+    </div>
+    <div class="btns">
+      <a class="btn main" id="rsvp" href="#">Confirmar presença no WhatsApp</a>
+      <a class="btn" id="cal" href="#">Salvar na agenda</a>
+      <a class="btn" id="map" href="#">Ver no mapa</a>
+    </div>
+    <button class="again" id="again" type="button">Jogar de novo</button>
+  </section>
+
+  <section class="slots" aria-label="Detalhes desbloqueados">
+    <div class="slot" id="s0"><span>Idade</span><b>?</b></div>
+    <div class="slot" id="s1"><span>Data</span><b>?</b></div>
+    <div class="slot" id="s2"><span>Hora</span><b>?</b></div>
+    <div class="slot" id="s3"><span>Local</span><b>?</b></div>
+  </section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+  // Coloque aqui o número do WhatsApp com DDI e DDD, só dígitos (ex.: 5531999999999)
+  const ZAP = '5531973022328';
+
+  const Q = [
+    {q:'Sou o dobro de 13 e também o número de letras do alfabeto. Quantos anos o Matheus vai fazer?', o:['24','26','29'], a:1, v:'26 anos'},
+    {q:'Sou o primeiro sábado de 2027 depois do Dia de Reis. Que dia é a festa?', o:['06/01','09/01','16/01'], a:1, v:'Sáb, 09/01'},
+    {q:'O sol se despede e o primeiro drink chega: meio-dia mais seis horas e meia. Que horas começa?', o:['18h00','18h30','19h30'], a:1, v:'18h30'},
+    {q:'Tenho muralha, torre e já abriguei rei e rainha. Em BH, sou o bairro da Charada da festa. Quem sou?', o:['Savassi','Lourdes','Castelo'], a:2, v:'Charada Castelo'}
+  ];
+  const wrong = ['Quase! Tenta outra.','Não foi dessa vez, mas o gelo ainda não derreteu.','Hmm, pensa de novo.'];
+  const $ = id => document.getElementById(id);
+  let i = 0, locked = false;
+
+  function setLevel(n){
+    const h = 200 * n / 4;
+    const l = $('liquid');
+    l.setAttribute('y', 240 - h); l.setAttribute('height', h);
+    $('ice').setAttribute('opacity', n >= 2 ? 1 : 0);
+    $('lime').setAttribute('opacity', n >= 4 ? 1 : 0);
+    $('score').textContent = n + ' de 4';
+  }
+
+  function render(){
+    const c = Q[i];
+    $('qn').textContent = 'Charada ' + (i+1) + ' de 4';
+    $('q').textContent = c.q;
+    $('msg').textContent = '';
+    $('opts').innerHTML = c.o.map((t,k) => '<button type="button" class="opt" data-k="'+k+'">'+t+'</button>').join('');
+    locked = false;
+  }
+
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if(!b || locked) return;
+    const k = +b.dataset.k, c = Q[i];
+    if(k === c.a){
+      locked = true; b.classList.add('ok');
+      $('msg').textContent = 'Acertou!';
+      const s = $('s'+i); s.classList.add('on'); s.querySelector('b').textContent = c.v;
+      i++; setLevel(i);
+      setTimeout(() => i < Q.length ? render() : finish(), 900);
+    } else {
+      b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+      $('msg').textContent = wrong[Math.floor(Math.random()*wrong.length)];
+    }
+  });
+
+  function finish(){
+    $('game').classList.add('hide');
+    $('final').classList.remove('hide');
+    $('final').scrollIntoView({behavior:'smooth', block:'start'});
+    confetti();
+  }
+
+  $('again').addEventListener('click', () => {
+    i = 0; setLevel(0);
+    for(let k=0;k<4;k++){ const s=$('s'+k); s.classList.remove('on'); s.querySelector('b').textContent='?'; }
+    $('final').classList.add('hide'); $('game').classList.remove('hide'); render();
+  });
+
+  const place = 'Cervejaria Charada Castelo, Av. Pres. Tancredo Neves, 3867 - Castelo, Belo Horizonte - MG';
+  $('rsvp').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Matheus, desvendei o convite! Tô confirmado(a) no seu aniversário dia 09/01, 18h30, na Charada Castelo.');
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Aniversário do Matheus (26)')
+    + '&dates=20270109T213000Z/20270110T020000Z'
+    + '&location=' + encodeURIComponent(place)
+    + '&details=' + encodeURIComponent('Drinks artesanais e os amigos de sempre.');
+  $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
+  for(const id of ['rsvp','cal','map']){ $(id).target = '_blank'; $(id).rel = 'noopener'; }
+
+  function confetti(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = $('fx'), x = cv.getContext('2d');
+    const W = cv.width = innerWidth, H = cv.height = innerHeight;
+    const cols = ['#642d91','#c79be8','#e0b03a','#9bd34a','#8b4fc7'];
+    const P = Array.from({length:120}, () => ({x:W/2, y:H*0.3, vx:(Math.random()-.5)*12, vy:Math.random()*-11-3, r:Math.random()*6+4, c:cols[Math.floor(Math.random()*cols.length)], a:Math.random()*6}));
+    let t = 0;
+    (function step(){
+      x.clearRect(0,0,W,H);
+      for(const p of P){ p.vy += .32; p.x += p.vx; p.y += p.vy; p.a += .2;
+        x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); }
+      if(++t < 160) requestAnimationFrame(step); else x.clearRect(0,0,W,H);
+    })();
+  }
+
+  setLevel(0); render();
+}
+</script>
+</body>
+</html>
