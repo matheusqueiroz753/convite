@@ -55,6 +55,13 @@ h1{margin:4px 0 0;font:400 clamp(34px,9vw,48px)/1.05 Shrikhand,cursive;color:var
 .btn.main{background:var(--berry);color:light-dark(#fff,#1c0f2b)}
 .opt.ok,.badge{color:light-dark(#fff,#1c0f2b)!important}
 .again{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer;margin-top:14px;min-height:44px}
+.rsvpf{display:grid;gap:8px;text-align:left;margin:0 0 16px;padding:16px;border-radius:16px;background:var(--bg)}
+.rsvpf label,.rsvpf .lbl{font-size:14px;font-weight:700;color:var(--soft)}
+.rsvpf input{font:inherit;font-size:17px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:6px}
+.rsvpf input:focus-visible,.step button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step button{width:52px;height:52px;border-radius:14px;border:2px solid var(--berry);background:var(--card);color:var(--berry);font:700 26px/1 "DM Sans",sans-serif;cursor:pointer}
+.step output{flex:1;text-align:center;font:400 34px/1 Shrikhand,cursive;color:var(--berry)}
 .hide{display:none}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
@@ -112,6 +119,16 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
       <span>Cervejaria Charada · Castelo</span>
       <span>Av. Pres. Tancredo Neves, 3867 – Castelo, Belo Horizonte – MG</span>
     </div>
+    <form class="rsvpf" id="rsvpf">
+      <label for="nome">Seu nome</label>
+      <input id="nome" type="text" autocomplete="given-name" placeholder="Como o Matheus te chama">
+      <span class="lbl" id="qtdl">Quantas pessoas vão, contando você?</span>
+      <div class="step" role="group" aria-labelledby="qtdl">
+        <button type="button" id="menos" aria-label="Diminuir">−</button>
+        <output id="qtd" aria-live="polite">1</output>
+        <button type="button" id="mais" aria-label="Aumentar">+</button>
+      </div>
+    </form>
     <div class="btns">
       <a class="btn main" id="rsvp" href="#">Confirmar presença no WhatsApp</a>
       <a class="btn" id="cal" href="#">Salvar na agenda</a>
@@ -191,7 +208,20 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
   });
 
   const place = 'Cervejaria Charada Castelo, Av. Pres. Tancredo Neves, 3867 - Castelo, Belo Horizonte - MG';
-  $('rsvp').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Matheus, desvendei o convite! Tô confirmado(a) no seu aniversário dia 09/01, 18h30, na Charada Castelo.');
+  let qtd = 1;
+  function zap(){
+    const nome = $('nome').value.trim();
+    const quem = nome ? 'Aqui é ' + nome + '. ' : '';
+    const grupo = qtd === 1 ? 'Vou eu' : 'Vamos em ' + qtd + ' pessoas';
+    const msg = 'Matheus, desvendei o convite! ' + quem + grupo + ' no seu aniversário: sábado, 09/01, às 18h30, na Charada Castelo. Bora brindar com drinks artesanais!';
+    $('rsvp').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg);
+  }
+  function setQtd(n){ qtd = Math.max(1, Math.min(20, n)); $('qtd').textContent = qtd; zap(); }
+  $('menos').addEventListener('click', () => setQtd(qtd - 1));
+  $('mais').addEventListener('click', () => setQtd(qtd + 1));
+  $('nome').addEventListener('input', zap);
+  $('rsvpf').addEventListener('submit', e => e.preventDefault());
+  zap();
   $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent('Aniversário do Matheus (26)')
     + '&dates=20270109T213000Z/20270110T020000Z'
