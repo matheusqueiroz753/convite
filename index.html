@@ -3,215 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Convite do Matheus</title>
-<meta name="description" content="Matheus Queiroz · 26 anos · 09/01/2027 às 18h30 · Charada Castelo">
+<title>Você recebeu um convite</title>
+<meta property="og:title" content="Você recebeu um convite">
+<meta property="og:description" content="Quatro enigmas. Uma noite. Resolva para descobrir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sóbrio, elegante, adulto — um convite de bar autoral
-   IDEA: um cartão de casa noturna; cada enigma resolvido enche a caneca
-   PICTURE: caneca de chope em vidro facetado, que enche até criar colarinho
-   COLOUR and TYPE: ameixa profunda, roxo Charada #642D91, dourado de chope; Fraunces + Inter
-   LAYOUT: coluna única centrada, caneca no topo, enigma, detalhes revelados em lista fina */
-:root{color-scheme:dark;--bg:#170d20;--card:#21142d;--line:#3a2850;--ink:#f3ecf7;--soft:#b9a8c9;--brand:#8b52c2;--brand2:#642d91;--gold:#d9b25f}
+/* VOICE: bar autoral, noturno, confiante — cartaz de casa de drinks
+   IDEA: um convite trancado; cada enigma resolvido libera um ingrediente do drink
+   PICTURE: um "?" gigante carimbado, cercado por gelo, limão, hortelã e cereja flutuando
+   COLOUR and TYPE: grafite com rabiscos de giz, branco e roxo Charada; Anton carimbada, Lato, Caveat nos rabiscos
+   LAYOUT: cena à esquerda, painel do jogo à direita; empilha no celular */
+:root{color-scheme:dark;--bg:#141116;--ink:#f4f1f6;--soft:#b9afc2;--acc:#b07ce8;--deep:#642d91;--line:#3b3442}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-main{max-width:480px;margin:0 auto;padding:40px 20px 56px;display:flex;flex-direction:column;gap:28px}
-.top{text-align:center}
-.eyebrow{margin:0;color:var(--gold);font-size:14px;font-weight:500;letter-spacing:.02em}
-h1{margin:10px 0 8px;font:600 clamp(32px,8vw,42px)/1.08 Fraunces,Georgia,serif;text-wrap:balance}
-.sub{margin:0;color:var(--soft)}
-.mug{position:relative;display:flex;justify-content:center}
-.mug svg{width:min(200px,52vw);height:auto;display:block}
-#beer{transition:y 1s cubic-bezier(.25,.9,.3,1),height 1s cubic-bezier(.25,.9,.3,1)}
-#foam{transition:opacity .6s .5s}
-.prog{display:flex;justify-content:center;gap:8px;margin-top:14px}
-.prog i{width:28px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}
-.prog i.on{background:var(--gold)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
-.qn{margin:0;color:var(--gold);font-size:14px;font-weight:500}
-.q{margin:8px 0 20px;font:500 21px/1.4 Fraunces,Georgia,serif;text-wrap:pretty}
-.opts{display:grid;gap:10px}
-.opt{font:inherit;font-weight:500;font-size:16px;min-height:52px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;transition:border-color .2s,background .2s}
-.opt::after{content:"";width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
-.opt:hover{border-color:var(--brand)}
-.opt.ok{border-color:var(--gold);background:rgba(217,178,95,.08)}
-.opt.ok::after{background:var(--gold);border-color:var(--gold)}
-.opt.no{border-color:#c0606e;animation:shake .35s}
-.opt:focus-visible,.btn:focus-visible,.step button:focus-visible,input:focus-visible,.again:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.msg{min-height:24px;margin:14px 0 0;color:var(--soft);font-size:15px;text-align:center}
-.details{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.details li{display:flex;justify-content:space-between;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:15px}
-.details span{color:var(--soft)}
-.details b{font-weight:500;text-align:right;white-space:nowrap}
-.details li.locked b{color:var(--line);letter-spacing:.2em}
-.details li.on b{color:var(--gold)}
-.final{text-align:center}
-.final .host{margin:0;color:var(--gold);font-size:14px;font-weight:500}
-.final h2{margin:8px 0 4px;font:600 clamp(34px,9vw,44px)/1.05 Fraunces,Georgia,serif}
-.final .age{margin:0;color:var(--soft);font-size:17px}
-.final .mote{margin:18px auto 22px;font:500 italic 19px/1.4 Fraunces,Georgia,serif;max-width:28ch}
-.info{display:grid;gap:2px;margin:0 0 24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.info .d{font:600 22px/1.3 Fraunces,Georgia,serif}
-.info .h{color:var(--gold);font-weight:500}
-.info .p{margin-top:8px;font-weight:500}
-.info .a{color:var(--soft);font-size:15px}
-.rsvpf{display:grid;gap:8px;text-align:left;margin:0 0 18px}
-.rsvpf label,.rsvpf .lbl{font-size:14px;font-weight:500;color:var(--soft)}
-.rsvpf input{font:inherit;font-size:16px;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px}
-.rsvpf input::placeholder{color:#7d6b8f}
-.step{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:4px}
-.step button{width:46px;height:46px;border-radius:9px;border:0;background:var(--card);color:var(--ink);font:500 22px/1 Inter,sans-serif;cursor:pointer}
-.step button:hover{background:var(--line)}
-.step output{flex:1;text-align:center;font:600 24px/1 Fraunces,Georgia,serif}
-.btns{display:grid;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent}
-.btn:hover{border-color:var(--brand)}
-.btn.main{background:var(--brand2);border-color:var(--brand2);color:#fff}
-.btn.main:hover{background:var(--brand)}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.again{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:16px;min-height:44px}
-.foot{text-align:center;color:#7d6b8f;font-size:13px;margin:0}
-.hide{display:none}
-@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-2px)}}
-@keyframes rise{to{transform:translateY(-120px);opacity:0}}
-.bub{animation:rise 3s linear infinite}
-@media(prefers-reduced-motion:reduce){#beer,#foam{transition:none}.opt.no,.bub{animation:none}}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+.doodles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.09;z-index:0}
+.hero{position:relative;z-index:1;min-height:100svh;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+
+.scene{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;justify-self:center}
+.big{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(240px,36vw,470px)/1 Anton,Impact,sans-serif;color:var(--acc);filter:url(#grit);user-select:none}
+.big.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+.ing{position:absolute;width:25%;animation:float 6s ease-in-out infinite}
+.ing svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.ing .ol{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2.5;stroke-dasharray:6 5;stroke-linecap:round;transition:opacity .4s}
+.ing .col{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .5s,transform .7s cubic-bezier(.3,1.6,.5,1)}
+.ing.on .col{opacity:1;transform:none}
+.ing.on .ol{opacity:0}
+#g0{left:4%;top:6%;animation-duration:6.5s}
+#g1{right:2%;top:16%;animation-duration:7.5s;animation-delay:-2s}
+#g2{left:8%;bottom:8%;animation-duration:7s;animation-delay:-4s}
+#g3{right:8%;bottom:4%;animation-duration:6s;animation-delay:-1s}
+.bit{position:absolute;width:12px;height:12px;border-radius:3px;background:rgba(230,240,248,.5);animation:float 5s ease-in-out infinite;transform:rotate(20deg)}
+
+.kicker{margin:0 0 12px;color:var(--acc);font-weight:900}
+h1,h2{margin:0 0 22px;font:400 clamp(48px,6.6vw,88px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;filter:url(#rough)}
+h1 span,h2 span{display:block}
+.acc{color:var(--acc)}
+.lead{margin:0 0 30px;color:var(--soft);max-width:42ch}
+.q{margin:0 0 24px;font-size:21px;line-height:1.45;max-width:40ch;text-wrap:pretty}
+.opts{display:grid;gap:14px;max-width:440px}
+
+.sk{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:900 16px/1 Lato,sans-serif;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;cursor:pointer}
+.sk::before{content:"";position:absolute;inset:0;border:2px solid rgba(255,255,255,.8);border-radius:8px;filter:url(#rough);pointer-events:none;transition:border-color .2s}
+.sk:hover::before{border-color:var(--acc)}
+.sk:focus-visible{outline:3px solid var(--acc);outline-offset:6px}
+.sk.main{background:var(--deep)}
+.sk.main::before{inset:-6px -7px -5px -5px;border-color:#fff}
+.opt{justify-content:space-between;text-transform:none;letter-spacing:0;font-size:19px;font-weight:700;text-align:left}
+.opt::after{content:"";width:14px;height:14px;border:2px solid rgba(255,255,255,.5);border-radius:50%;flex:none}
+.opt.ok{background:rgba(176,124,232,.18)}
+.opt.ok::before{border-color:var(--acc)}
+.opt.ok::after{background:var(--acc);border-color:var(--acc)}
+.opt.no{color:#ff9a9a;animation:shake .35s}
+.opt.no::before{border-color:#ff9a9a}
+.msg{min-height:28px;margin:18px 0 0;color:var(--soft);font-weight:700}
+
+.slots{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:520px}
+.slots li{border-top:3px solid var(--line);padding-top:8px;transition:border-color .4s}
+.slots span{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.slots b{display:block;font:400 22px/1.2 Anton,Impact,sans-serif;color:var(--line);white-space:nowrap}
+.slots li.on{border-color:var(--acc)}
+.slots li.on b{color:var(--ink)}
+
+#final h2{font-size:clamp(42px,5.6vw,76px)}
+.mote{margin:0 0 26px;font:500 30px/1.1 Caveat,cursive;color:var(--soft)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:0 0 28px;max-width:520px}
+.info div{border-top:2px solid var(--line);padding-top:8px}
+.info .wide{grid-column:1/-1}
+.info dt{font-size:13px;font-weight:700;color:var(--soft)}
+.info dd{margin:2px 0 0;font-weight:700;font-size:18px}
+.rsvp{display:grid;gap:10px;max-width:440px;margin:0 0 26px}
+.rsvp label,.rsvp .lbl{font-size:14px;font-weight:700;color:var(--soft)}
+.rsvp input{font:inherit;font-size:17px;min-height:54px;padding:0 16px;border-radius:8px;border:2px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);margin-bottom:6px}
+.rsvp input::placeholder{color:#7f7589}
+.rsvp input:focus-visible{outline:none;border-color:var(--acc)}
+.step{display:flex;align-items:center;gap:14px}
+.step .sk{width:56px;padding:0;font-size:24px}
+.step output{flex:1;text-align:center;font:400 38px/1 Anton,Impact,sans-serif}
+.btns{display:grid;gap:16px;max-width:440px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row .sk{padding:0 12px;font-size:14px}
+.again{margin-top:22px;min-height:44px;background:none;border:0;padding:0;color:var(--soft);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+[hidden]{display:none!important}
+
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}100%{transform:none}}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}
+  .scene{max-width:340px}
+  .big{font-size:clamp(200px,62vw,300px)}
+}
+@media(max-width:440px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ing,.bit,.big.pop,.opt.no{animation:none}}
 </style>
 </head>
 <body>
-<main>
-  <header class="top">
-    <p class="eyebrow">Matheus Queiroz · 26 anos</p>
-    <h1>Um convite em quatro enigmas</h1>
-    <p class="sub">Resolva cada um para revelar os detalhes da noite.</p>
-  </header>
 
-  <div>
-    <div class="mug">
-      <svg viewBox="0 0 220 250" role="img" aria-label="Caneca de chope que enche a cada enigma resolvido">
-        <defs>
-          <clipPath id="inside"><rect x="46" y="44" width="104" height="186" rx="6"/></clipPath>
-          <linearGradient id="beerg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e8b84f"/><stop offset="1" stop-color="#b8741c"/>
-          </linearGradient>
-        </defs>
-        <g clip-path="url(#inside)">
-          <rect x="40" y="40" width="120" height="200" fill="#ffffff" opacity=".04"/>
-          <rect id="beer" x="40" y="232" width="120" height="0" fill="url(#beerg)"/>
-          <g id="bubbles" opacity="0" fill="#fff4d6">
-            <circle class="bub" cx="70" cy="226" r="2" style="animation-delay:0s"/>
-            <circle class="bub" cx="96" cy="230" r="1.6" style="animation-delay:1s"/>
-            <circle class="bub" cx="124" cy="228" r="2.2" style="animation-delay:2s"/>
-            <circle class="bub" cx="110" cy="232" r="1.4" style="animation-delay:.5s"/>
-          </g>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="grit" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="6" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 9.6" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<svg class="doodles" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g font-family="Caveat, cursive" fill="#fff" stroke="none">
+    <text x="40" y="130" font-size="78" transform="rotate(-12 40 130)">saúde!</text>
+    <text x="60" y="430" font-size="64" transform="rotate(8 60 430)">cheers</text>
+    <text x="30" y="820" font-size="70" transform="rotate(-6 30 820)">happy hour</text>
+    <text x="1170" y="120" font-size="66" transform="rotate(10 1170 120)">tim-tim</text>
+    <text x="1190" y="520" font-size="58" transform="rotate(-8 1190 520)">salud</text>
+    <text x="1250" y="860" font-size="200" transform="rotate(14 1250 860)">?</text>
+    <text x="520" y="70" font-size="54" transform="rotate(-4 520 70)">mais um?</text>
+  </g>
+  <path d="M250 560 l40 0 l-20 30 z M270 590 v40 M252 630 h36"/>
+  <path d="M330 250 c30 -40 80 -10 50 20 c-30 30 -70 -10 -30 -40 c40 -30 90 10 60 50"/>
+  <path d="M1080 300 l10 22 l24 3 l-18 16 l5 24 l-21 -12 l-21 12 l5 -24 l-18 -16 l24 -3 z"/>
+  <circle cx="1350" cy="330" r="38"/><path d="M1350 292 v76 M1312 330 h76 M1323 303 l54 54 M1377 303 l-54 54"/>
+  <path d="M160 260 l14 0 M167 253 l0 14 M1220 700 l14 0 M1227 693 l0 14 M700 860 l14 0 M707 853 l0 14"/>
+  <path d="M1000 800 c40 -30 80 30 120 0 c40 -30 80 30 120 0"/>
+  <rect x="200" y="700" width="46" height="46" rx="8" transform="rotate(18 223 723)"/>
+</svg>
+
+<main class="hero">
+  <div class="scene" aria-hidden="true">
+    <div class="big" id="big">?</div>
+    <span class="bit" style="left:46%;top:4%;animation-delay:-1s"></span>
+    <span class="bit" style="left:30%;bottom:2%;width:9px;height:9px;animation-delay:-3s"></span>
+    <span class="bit" style="right:30%;top:40%;width:8px;height:8px;background:rgba(176,124,232,.7);border-radius:50%;animation-delay:-2s"></span>
+
+    <div class="ing" id="g0"><svg viewBox="0 0 100 100">
+      <g class="ol"><rect x="18" y="18" width="64" height="64" rx="12" transform="rotate(14 50 50)"/></g>
+      <g class="col" transform="rotate(14 50 50)">
+        <rect x="18" y="18" width="64" height="64" rx="12" fill="#d9eef7" opacity=".92"/>
+        <path d="M18 34 Q18 18 34 18 H66 Q82 18 82 34 L70 30 H30 Z" fill="#ffffff" opacity=".9"/>
+        <rect x="30" y="36" width="10" height="28" rx="5" fill="#fff" opacity=".8"/>
+        <rect x="18" y="18" width="64" height="64" rx="12" fill="none" stroke="#a9d3e6" stroke-width="2"/>
+      </g>
+    </svg></div>
+
+    <div class="ing" id="g1"><svg viewBox="0 0 100 100">
+      <g class="ol"><circle cx="50" cy="50" r="42"/><path d="M50 14 V86 M14 50 H86 M25 25 L75 75 M75 25 L25 75"/></g>
+      <g class="col">
+        <circle cx="50" cy="50" r="44" fill="#6fb33c"/>
+        <circle cx="50" cy="50" r="38" fill="#e5f5b8"/>
+        <g fill="#b9e070">
+          <path d="M50 50 L50 15 A35 35 0 0 1 74.7 25.3 Z"/><path d="M50 50 L78 29 A35 35 0 0 1 85 50 Z" transform="rotate(5 50 50)"/>
+          <path d="M50 50 L85 54 A35 35 0 0 1 75 75 Z"/><path d="M50 50 L72 78 A35 35 0 0 1 50 85 Z"/>
+          <path d="M50 50 L46 85 A35 35 0 0 1 25 75 Z"/><path d="M50 50 L22 72 A35 35 0 0 1 15 50 Z"/>
+          <path d="M50 50 L15 46 A35 35 0 0 1 25 25 Z"/><path d="M50 50 L28 22 A35 35 0 0 1 46 15 Z"/>
         </g>
-        <g id="foam" opacity="0" fill="#fbf3e2">
-          <rect x="44" y="36" width="108" height="20" rx="4"/>
-          <circle cx="58" cy="36" r="13"/><circle cx="80" cy="30" r="15"/><circle cx="104" cy="31" r="14"/><circle cx="127" cy="30" r="15"/><circle cx="144" cy="37" r="11"/>
-        </g>
-        <path d="M150 78 h20 a26 26 0 0 1 26 26 v62 a26 26 0 0 1 -26 26 h-20" fill="none" stroke="#cdb9dc" stroke-width="9" stroke-linecap="round" opacity=".85"/>
-        <rect x="40" y="38" width="116" height="200" rx="12" fill="none" stroke="#cdb9dc" stroke-width="6" opacity=".9"/>
-        <g stroke="#cdb9dc" stroke-width="2" opacity=".28">
-          <path d="M66 52 V222"/><path d="M98 52 V222"/><path d="M130 52 V222"/>
-        </g>
-        <rect x="40" y="226" width="116" height="12" rx="6" fill="#cdb9dc" opacity=".35"/>
-      </svg>
-    </div>
-    <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <circle cx="50" cy="50" r="4" fill="#f4fbe0"/>
+      </g>
+    </svg></div>
+
+    <div class="ing" id="g2"><svg viewBox="0 0 100 100">
+      <g class="ol"><path d="M20 80 C20 40 50 15 85 15 C85 50 60 80 20 80 Z M20 80 L70 30"/></g>
+      <g class="col">
+        <path d="M20 80 C20 40 50 15 85 15 C85 50 60 80 20 80 Z" fill="#3e9f5a"/>
+        <path d="M20 80 C30 55 55 30 85 15 C85 50 60 80 20 80 Z" fill="#2f8048"/>
+        <path d="M20 80 L72 28 M40 60 L38 44 M52 48 L50 33 M45 55 L60 56 M57 43 L70 44" stroke="#bfe6c9" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg></div>
+
+    <div class="ing" id="g3"><svg viewBox="0 0 100 100">
+      <g class="ol"><circle cx="34" cy="70" r="18"/><circle cx="68" cy="66" r="18"/><path d="M34 52 C40 30 55 18 70 12 M68 48 C66 32 68 20 70 12"/></g>
+      <g class="col">
+        <path d="M34 54 C40 30 55 18 70 12 M68 50 C66 32 68 20 70 12" stroke="#6b4a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M70 12 C78 4 92 6 94 14 C84 18 76 18 70 12 Z" fill="#4c9a3c"/>
+        <circle cx="34" cy="70" r="19" fill="#b3122e"/><circle cx="68" cy="66" r="19" fill="#c8173a"/>
+        <circle cx="27" cy="63" r="5" fill="#fff" opacity=".55"/><circle cx="61" cy="59" r="5" fill="#fff" opacity=".55"/>
+      </g>
+    </svg></div>
   </div>
 
-  <section class="card" id="game" aria-live="polite">
-    <p class="qn" id="qn">Enigma 1 de 4</p>
-    <p class="q" id="q"></p>
-    <div class="opts" id="opts"></div>
-    <p class="msg" id="msg" role="status"></p>
-  </section>
+  <div class="panel">
+    <section id="intro">
+      <p class="kicker">Você recebeu um convite trancado.</p>
+      <h1><span>Quatro enigmas.</span><span class="acc">Uma noite.</span></h1>
+      <p class="lead">Cada resposta certa libera um ingrediente do drink. Resolva todos para descobrir quem convida, quando e onde.</p>
+      <button class="sk main" id="start" type="button">Destrancar o convite</button>
+    </section>
 
-  <section class="card final hide" id="final">
-    <p class="host">Você desvendou o convite</p>
-    <h2>Matheus Queiroz</h2>
-    <p class="age">convida para celebrar seus 26 anos</p>
-    <p class="mote">Drinks artesanais e os amigos de sempre.</p>
-    <div class="info">
-      <span class="d">Sábado, 9 de janeiro de 2027</span>
-      <span class="h">às 18h30</span>
-      <span class="p">Cervejaria Charada · Castelo</span>
-      <span class="a">Av. Pres. Tancredo Neves, 3867 – Castelo, Belo Horizonte – MG</span>
-    </div>
-    <form class="rsvpf" id="rsvpf">
-      <label for="nome">Seu nome</label>
-      <input id="nome" type="text" autocomplete="name" placeholder="Como devo te chamar">
-      <span class="lbl" id="qtdl">Quantas pessoas, contando com você</span>
-      <div class="step" role="group" aria-labelledby="qtdl">
-        <button type="button" id="menos" aria-label="Diminuir">−</button>
-        <output id="qtd" aria-live="polite">1</output>
-        <button type="button" id="mais" aria-label="Aumentar">+</button>
+    <section id="game" hidden aria-live="polite">
+      <p class="kicker" id="qn">Enigma 1 de 4</p>
+      <h2><span>Enigma <span class="acc" id="qnum" style="display:inline">01</span></span></h2>
+      <p class="q" id="q"></p>
+      <div class="opts" id="opts"></div>
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+
+    <section id="final" hidden>
+      <p class="kicker">Convite destrancado.</p>
+      <h2><span>Matheus Queiroz</span><span class="acc">faz 26 anos</span></h2>
+      <p class="mote">Drinks artesanais e os amigos de sempre.</p>
+      <dl class="info">
+        <div><dt>Data</dt><dd>Sábado, 09/01/2027</dd></div>
+        <div><dt>Horário</dt><dd>18h30</dd></div>
+        <div class="wide"><dt>Local</dt><dd>Cervejaria Charada · Castelo</dd></div>
+        <div class="wide"><dt>Endereço</dt><dd>Av. Pres. Tancredo Neves, 3867 – Castelo, Belo Horizonte – MG</dd></div>
+      </dl>
+      <form class="rsvp" id="rsvpf">
+        <label for="nome">Seu nome</label>
+        <input id="nome" type="text" autocomplete="name" placeholder="Como devo te chamar">
+        <span class="lbl" id="qtdl">Quantas pessoas, contando com você</span>
+        <div class="step" role="group" aria-labelledby="qtdl">
+          <button class="sk" type="button" id="menos" aria-label="Diminuir">−</button>
+          <output id="qtd" aria-live="polite">1</output>
+          <button class="sk" type="button" id="mais" aria-label="Aumentar">+</button>
+        </div>
+      </form>
+      <div class="btns">
+        <a class="sk main" id="rsvp" href="#">Confirmar no WhatsApp</a>
+        <div class="row">
+          <a class="sk" id="cal" href="#">Salvar na agenda</a>
+          <a class="sk" id="map" href="#">Como chegar</a>
+        </div>
       </div>
-    </form>
-    <div class="btns">
-      <a class="btn main" id="rsvp" href="#">Confirmar presença pelo WhatsApp</a>
-      <div class="row">
-        <a class="btn" id="cal" href="#">Salvar na agenda</a>
-        <a class="btn" id="map" href="#">Como chegar</a>
-      </div>
-    </div>
-    <button class="again" id="again" type="button">Refazer os enigmas</button>
-  </section>
+      <button class="again" id="again" type="button">Refazer os enigmas</button>
+    </section>
 
-  <ul class="details" id="details" aria-label="Detalhes revelados">
-    <li class="locked" id="s0"><span>Idade</span><b>· · ·</b></li>
-    <li class="locked" id="s1"><span>Data</span><b>· · ·</b></li>
-    <li class="locked" id="s2"><span>Horário</span><b>· · ·</b></li>
-    <li class="locked" id="s3"><span>Local</span><b>· · ·</b></li>
-  </ul>
-
-  <p class="foot">Charada Castelo · Belo Horizonte</p>
+    <ul class="slots" id="slots" aria-label="Pistas reveladas">
+      <li id="s0"><span>Idade</span><b>?</b></li>
+      <li id="s1"><span>Data</span><b>?</b></li>
+      <li id="s2"><span>Hora</span><b>?</b></li>
+      <li id="s3"><span>Local</span><b>?</b></li>
+    </ul>
+  </div>
 </main>
 
 <script>
 {
   const ZAP = '5531973022328';
-
   const Q = [
-    {q:'Sou o dobro de treze e também o número de letras do alfabeto. Quantos anos o Matheus completa?', o:['24','26','29'], a:1, v:'26 anos'},
-    {q:'Sou o primeiro sábado de 2027 depois do Dia de Reis. Em que data acontece a celebração?', o:['06 de janeiro','09 de janeiro','16 de janeiro'], a:1, v:'Sáb, 09/01/2027'},
-    {q:'O sol se despede e o primeiro brinde acontece: meio-dia somado a seis horas e meia. A que horas começa?', o:['18h00','18h30','19h30'], a:1, v:'18h30'},
-    {q:'Tenho muralhas e torres, e já abriguei reis e rainhas. Em Belo Horizonte, sou o bairro onde a Charada recebe a festa. Quem sou?', o:['Savassi','Lourdes','Castelo'], a:2, v:'Charada Castelo'}
+    {q:'Sou o dobro de treze e também o número de letras do alfabeto. Quantos anos o aniversariante completa?', o:['24','26','29'], a:1, v:'26 anos', m:'Gelo liberado.'},
+    {q:'Sou o primeiro sábado de 2027 depois do Dia de Reis. Em que data é a festa?', o:['06 de janeiro','09 de janeiro','16 de janeiro'], a:1, v:'09/01/27', m:'Limão liberado.'},
+    {q:'O sol se despede e o primeiro brinde acontece: meio-dia somado a seis horas e meia. A que horas começa?', o:['18h00','18h30','19h30'], a:1, v:'18h30', m:'Hortelã liberada.'},
+    {q:'Tenho muralhas e torres e já abriguei reis e rainhas. Em BH, também sou o bairro onde a noite acontece. Quem sou?', o:['Savassi','Lourdes','Castelo'], a:2, v:'Castelo', m:'Cereja liberada.'}
   ];
-  const wrong = ['Ainda não. Tente outra opção.','Quase. Pense mais um pouco.','Não é essa. Tente de novo.'];
+  const wrong = ['Ainda não. Tente outra.','Quase. Pense de novo.','Não é essa.'];
   const $ = id => document.getElementById(id);
-  const bars = document.querySelectorAll('.prog i');
   let i = 0, locked = false;
 
   function setLevel(n){
-    const h = 186 * n / 4;
-    const b = $('beer');
-    b.setAttribute('y', 232 - h); b.setAttribute('height', h);
-    $('bubbles').setAttribute('opacity', n >= 1 ? 1 : 0);
-    $('foam').style.opacity = n >= 4 ? 1 : 0;
-    bars.forEach((el, k) => el.classList.toggle('on', k < n));
+    for(let k=0;k<4;k++){
+      $('g'+k).classList.toggle('on', k < n);
+      const s = $('s'+k); s.classList.toggle('on', k < n);
+      s.querySelector('b').textContent = k < n ? Q[k].v : '?';
+    }
+    const big = $('big');
+    big.textContent = n >= 4 ? '!' : '?';
+    if(n >= 4){ big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); }
   }
 
   function render(){
     const c = Q[i];
     $('qn').textContent = 'Enigma ' + (i+1) + ' de 4';
+    $('qnum').textContent = '0' + (i+1);
     $('q').textContent = c.q;
     $('msg').textContent = '';
-    $('opts').innerHTML = c.o.map((t,k) => '<button type="button" class="opt" data-k="'+k+'">'+t+'</button>').join('');
+    $('opts').innerHTML = c.o.map((t,k) => '<button type="button" class="sk opt" data-k="'+k+'">'+t+'</button>').join('');
     locked = false;
   }
 
+  $('start').addEventListener('click', () => {
+    $('intro').hidden = true; $('game').hidden = false; render();
+    $('opts').querySelector('button').focus({preventScroll:true});
+  });
+
   $('opts').addEventListener('click', e => {
     const b = e.target.closest('.opt'); if(!b || locked) return;
-    const k = +b.dataset.k, c = Q[i];
-    if(k === c.a){
+    const c = Q[i];
+    if(+b.dataset.k === c.a){
       locked = true; b.classList.add('ok');
-      $('msg').textContent = 'Correto.';
-      const s = $('s'+i); s.classList.remove('locked'); s.classList.add('on'); s.querySelector('b').textContent = c.v;
+      $('msg').textContent = c.m;
       i++; setLevel(i);
-      setTimeout(() => i < Q.length ? render() : finish(), 1000);
+      setTimeout(() => i < Q.length ? render() : finish(), 1100);
     } else {
       b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
       $('msg').textContent = wrong[Math.floor(Math.random()*wrong.length)];
@@ -219,16 +293,13 @@ h1{margin:10px 0 8px;font:600 clamp(32px,8vw,42px)/1.08 Fraunces,Georgia,serif;t
   });
 
   function finish(){
-    $('game').classList.add('hide');
-    $('details').classList.add('hide');
-    $('final').classList.remove('hide');
-    $('final').scrollIntoView({behavior:'smooth', block:'start'});
+    $('game').hidden = true; $('slots').hidden = true; $('final').hidden = false;
+    if(innerWidth <= 860) $('final').scrollIntoView({behavior:'smooth', block:'start'});
   }
 
   $('again').addEventListener('click', () => {
     i = 0; setLevel(0);
-    for(let k=0;k<4;k++){ const s=$('s'+k); s.classList.remove('on'); s.classList.add('locked'); s.querySelector('b').textContent='· · ·'; }
-    $('final').classList.add('hide'); $('details').classList.remove('hide'); $('game').classList.remove('hide'); render();
+    $('final').hidden = true; $('slots').hidden = false; $('game').hidden = false; render();
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
@@ -256,7 +327,7 @@ h1{margin:10px 0 8px;font:600 clamp(32px,8vw,42px)/1.08 Fraunces,Georgia,serif;t
   $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
   for(const id of ['rsvp','cal','map']){ $(id).target = '_blank'; $(id).rel = 'noopener'; }
 
-  setLevel(0); render();
+  setLevel(0);
 }
 </script>
 </body>
