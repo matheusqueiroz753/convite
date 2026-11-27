@@ -338,7 +338,7 @@ h1 span,h2 span{display:block}
     const nome = $('nome').value.trim();
     const quem = nome ? 'Aqui é ' + nome + '. ' : '';
     const grupo = qtd === 1 ? 'Confirmo minha presença' : 'Confirmo presença de ' + qtd + ' pessoas';
-    const msg = 'Olá, Matheus! Desvendei o convite. ' + quem + grupo + ' no seu aniversário: sábado, 09/01, às 18h30, na Charada Castelo.';
+    const msg = 'Olá, Matheus! Desvendei o convite. ' + quem + grupo + ' no seu aniversário: sábado, 09/01, às 18h30, no Charada Castelo.';
     $('rsvp').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg);
   }
   function setQtd(n){ qtd = Math.max(1, Math.min(20, n)); $('qtd').textContent = qtd; zap(); }
