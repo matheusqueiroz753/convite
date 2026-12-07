@@ -97,6 +97,9 @@ h1 span,h2 span{display:block}
 .decline{display:inline-block;margin-top:22px;min-height:44px;line-height:44px;color:var(--soft);font-size:15px;font-weight:700;text-underline-offset:4px}
 .decline:hover{color:var(--ink)}
 .decline+.again{display:block;margin-top:0}
+.err{margin:-2px 0 6px;color:#ff9a9a;font-size:14px;font-weight:700}
+.rsvp input.bad{border-color:#ff9a9a}
+.off{opacity:.45}
 [hidden]{display:none!important}
 
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
@@ -243,8 +246,9 @@ h1 span,h2 span{display:block}
         <div class="wide"><dt>Endereço</dt><dd>Av. Pres. Tancredo Neves, 3867 – Castelo, Belo Horizonte – MG</dd></div>
       </dl>
       <form class="rsvp" id="rsvpf">
-        <label for="nome">Seu nome</label>
-        <input id="nome" type="text" autocomplete="name" placeholder="Como devo te chamar">
+        <label for="nome">Seu nome (obrigatório)</label>
+        <input id="nome" type="text" autocomplete="name" placeholder="Como devo te chamar" required aria-required="true" aria-describedby="nomeErr">
+        <p class="err" id="nomeErr" role="alert" hidden>Digite seu nome para responder.</p>
         <span class="lbl" id="qtdl">Quantas pessoas, contando com você</span>
         <div class="step" role="group" aria-labelledby="qtdl">
           <button class="sk" type="button" id="menos" aria-label="Diminuir">−</button>
@@ -297,13 +301,16 @@ h1 span,h2 span{display:block}
     $('foam').classList.toggle('on', n >= 4);
   }
 
+  function rnd(n){ try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch(e) { return Math.floor(Math.random() * n); } }
+  function shuffle(a){ for(let j = a.length - 1; j > 0; j--){ const k = rnd(j + 1); [a[j], a[k]] = [a[k], a[j]]; } return a; }
+
   function render(){
     const c = Q[i];
     $('qn').textContent = 'Próximo ingrediente: ' + c.g;
     $('qnum').textContent = '0' + (i+1);
     $('q').textContent = c.q;
     $('msg').textContent = '';
-    const order = [0,1,2].sort(() => Math.random() - .5);
+    const order = shuffle([0,1,2]);
     $('opts').innerHTML = order.map(k => '<button type="button" class="sk opt" data-k="'+k+'">'+c.o[k]+'</button>').join('');
     $('opts').classList.add('fresh');
     if(document.activeElement) document.activeElement.blur();
@@ -355,6 +362,17 @@ h1 span,h2 span{display:block}
   $('menos').addEventListener('click', () => setQtd(qtd - 1));
   $('mais').addEventListener('click', () => setQtd(qtd + 1));
   $('nome').addEventListener('input', zap);
+  const nameOk = () => $('nome').value.trim().length > 0;
+  function syncName(){
+    const ok = nameOk();
+    for(const id of ['rsvp','nope']){ $(id).classList.toggle('off', !ok); $(id).setAttribute('aria-disabled', String(!ok)); }
+    if(ok){ $('nomeErr').hidden = true; $('nome').classList.remove('bad'); }
+  }
+  for(const id of ['rsvp','nope']) $(id).addEventListener('click', e => {
+    if(!nameOk()){ e.preventDefault(); $('nomeErr').hidden = false; $('nome').classList.add('bad'); $('nome').focus(); }
+  });
+  $('nome').addEventListener('input', syncName);
+  syncName();
   $('rsvpf').addEventListener('submit', e => e.preventDefault());
   zap();
 
