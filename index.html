@@ -94,6 +94,9 @@ h1 span,h2 span{display:block}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .row .sk{padding:0 12px;font-size:14px}
 .again{margin-top:22px;min-height:44px;background:none;border:0;padding:0;color:var(--soft);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.decline{display:inline-block;margin-top:22px;min-height:44px;line-height:44px;color:var(--soft);font-size:15px;font-weight:700;text-underline-offset:4px}
+.decline:hover{color:var(--ink)}
+.decline+.again{display:block;margin-top:0}
 [hidden]{display:none!important}
 
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
@@ -256,6 +259,7 @@ h1 span,h2 span{display:block}
           <a class="sk" id="map" href="#">Como chegar</a>
         </div>
       </div>
+      <a class="decline" id="nope" href="#">Infelizmente não vou conseguir ir</a>
       <button class="again" id="again" type="button">Refazer os enigmas</button>
     </section>
 
@@ -344,6 +348,8 @@ h1 span,h2 span{display:block}
     const grupo = qtd === 1 ? 'Confirmo minha presença' : 'Confirmo presença de ' + qtd + ' pessoas';
     const msg = 'Olá, Matheus! Desvendei o convite. ' + quem + grupo + ' no seu aniversário: sábado, 09/01, às 18h30, no Charada Castelo.';
     $('rsvp').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg);
+    const nao = 'Olá, Matheus! ' + quem + 'Desvendei o convite, mas infelizmente não vou conseguir ir ao seu aniversário no dia 09/01. Que seja uma noite incrível!';
+    $('nope').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(nao);
   }
   function setQtd(n){ qtd = Math.max(1, Math.min(20, n)); $('qtd').textContent = qtd; zap(); }
   $('menos').addEventListener('click', () => setQtd(qtd - 1));
@@ -358,7 +364,7 @@ h1 span,h2 span{display:block}
     + '&location=' + encodeURIComponent(place)
     + '&details=' + encodeURIComponent('Drinks artesanais e os amigos de sempre.');
   $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
-  for(const id of ['rsvp','cal','map']){ $(id).target = '_blank'; $(id).rel = 'noopener'; }
+  for(const id of ['rsvp','nope','cal','map']){ $(id).target = '_blank'; $(id).rel = 'noopener'; }
 
   setLevel(0);
 }
